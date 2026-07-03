@@ -1,0 +1,161 @@
+@page
+@model OtobusRezervasyon.Pages.BiletSonucModel
+@{
+    ViewData["Title"] = "Biletiniz Hazır!";
+    Layout = "_PublicLayout";
+}
+
+<style>
+    .ticket-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        border: 2px dashed #e2e8f0;
+    }
+
+    .ticket-header {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .ticket-header i {
+        font-size: 3.5rem;
+    }
+
+    .ticket-body {
+        padding: 30px;
+    }
+
+    .ticket-dashed-divider {
+        border-top: 2px dashed #cbd5e0;
+        margin: 20px 0;
+        position: relative;
+    }
+
+    .ticket-dashed-divider::before,
+    .ticket-dashed-divider::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        top: -10px;
+    }
+
+    .ticket-dashed-divider::before {
+        left: -40px;
+    }
+
+    .ticket-dashed-divider::after {
+        right: -40px;
+    }
+
+    .barcode-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 15px;
+    }
+
+    .barcode {
+        width: 100%;
+        max-width: 280px;
+        height: 60px;
+        background: repeating-linear-gradient(
+            90deg,
+            #000,
+            #000 2px,
+            #fff 2px,
+            #fff 6px,
+            #000 6px,
+            #000 8px,
+            #fff 8px,
+            #fff 12px
+        );
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger text-center">
+                <i class="bi bi-exclamation-octagon"></i> @Model.ErrorMessage
+                <div class="mt-3">
+                    <a href="/BiletAl" class="btn btn-primary btn-sm">Sefer Arama Ekranına Dön</a>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="ticket-card shadow-lg mb-4">
+                <div class="ticket-header">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <h3 class="mt-2 mb-0 fw-bold">Biletiniz Başarıyla Alındı!</h3>
+                    <p class="mb-0 text-white-50 mt-1">İyi yolculuklar dileriz.</p>
+                </div>
+
+                <div class="ticket-body">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <small class="text-secondary fw-semibold">YOLCU ADI SOYADI</small>
+                            <h6 class="fw-bold text-dark text-uppercase mb-0">@Model.Bilet.YolcuAdSoyad</h6>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-secondary fw-semibold">T.C. KİMLİK NO</small>
+                            <h6 class="fw-bold text-dark mb-0">@Model.Bilet.YolcuTC</h6>
+                        </div>
+
+                        <div class="col-6">
+                            <small class="text-secondary fw-semibold">KOLTUK NO</small>
+                            <div><span class="badge bg-primary fs-6 px-3 py-1">@Model.Bilet.KoltukNo</span></div>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-secondary fw-semibold">BİLET ÜCRETİ</small>
+                            <h5 class="fw-bold text-success mb-0">@Model.Bilet.Fiyat.ToString("C2")</h5>
+                        </div>
+                    </div>
+
+                    <div class="ticket-dashed-divider"></div>
+
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <small class="text-secondary fw-semibold">OTOBÜS PLAKASI</small>
+                            <h6 class="fw-bold text-dark mb-0">@Model.Bilet.OtobusPlaka</h6>
+                            <small class="text-muted">@Model.Bilet.OtobusModel</small>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-secondary fw-semibold">SEYAHAT TARİHİ</small>
+                            <h6 class="fw-bold text-dark mb-0">@Model.Bilet.Tarih.ToString("dd.MM.yyyy HH:mm")</h6>
+                        </div>
+                        <div class="col-12">
+                            <small class="text-secondary fw-semibold">SORUMLU KAPTAN</small>
+                            <h6 class="fw-bold text-dark mb-0"><i class="bi bi-person-badge"></i> @Model.Bilet.SoforAdSoyad</h6>
+                        </div>
+                    </div>
+
+                    <div class="ticket-dashed-divider"></div>
+
+                    <!-- Barkod -->
+                    <div class="barcode-container text-center">
+                        <div class="barcode"></div>
+                        <small class="text-secondary mt-2 fw-semibold">REZERVASYON PNR: #@Model.Bilet.ID</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sayfa İşlemleri -->
+            <div class="text-center mb-5">
+                <a href="/Biletlerim" class="btn btn-gradient-primary px-4 py-2 me-2">
+                    <i class="bi bi-ticket-detailed"></i> Biletlerime Git
+                </a>
+                <button onclick="window.print()" class="btn btn-outline-secondary px-4 py-2">
+                    <i class="bi bi-printer"></i> Bileti Yazdır
+                </button>
+            </div>
+        }
+    </div>
+</div>

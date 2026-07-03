@@ -1,0 +1,103 @@
+@page
+@model OtobusRezervasyon.Pages.Raporlar.IndexModel
+@{
+    ViewData["Title"] = "Detayli Rezervasyon Raporu";
+}
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h2><i class="bi bi-file-earmark-bar-graph"></i> Detayli Rezervasyon Raporu</h2>
+    </div>
+    <div class="col-md-6 text-end">
+        <a asp-page-handler="ExportExcel" 
+           asp-route-araMetni="@Model.AraMetni" 
+           asp-route-baslangic="@Model.BaslangicTarihi" 
+           asp-route-bitis="@Model.BitisTarihi" 
+           class="btn btn-success me-2">
+            <i class="bi bi-file-earmark-excel"></i> Excel Indir
+        </a>
+        <a asp-page-handler="ExportPdf" 
+           asp-route-araMetni="@Model.AraMetni" 
+           asp-route-baslangic="@Model.BaslangicTarihi" 
+           asp-route-bitis="@Model.BitisTarihi" 
+           class="btn btn-danger">
+            <i class="bi bi-file-earmark-pdf"></i> PDF Indir
+        </a>
+    </div>
+</div>
+
+<div class="card border-0 shadow mb-4">
+    <div class="card-header py-3">
+        <h5 class="mb-0"><i class="bi bi-filter-left"></i> Gelismis Filtreler</h5>
+    </div>
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold text-secondary">Arama Metni</label>
+                <input type="text" class="form-control" name="araMetni" value="@Model.AraMetni" placeholder="Yolcu, Soför veya Plaka..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold text-secondary">Baslangic Tarihi</label>
+                <input type="date" class="form-control" name="baslangic" value="@Model.BaslangicTarihi" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold text-secondary">Bitis Tarihi</label>
+                <input type="date" class="form-control" name="bitis" value="@Model.BitisTarihi" />
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-funnel-fill"></i> Filtrele</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4"># ID</th>
+                        <th>Yolcu Adi Soyadi</th>
+                        <th>Yolcu TC</th>
+                        <th>Otobüs Plaka / Model</th>
+                        <th>Soför Adi Soyadi</th>
+                        <th>Koltuk</th>
+                        <th>Fiyat</th>
+                        <th>Tarih</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Raporlar.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <i class="bi bi-clipboard-x" style="font-size: 2.5rem;"></i>
+                                <p class="mt-2 mb-0">Filtrelere uygun rapor kaydi bulunamadi.</p>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model.Raporlar)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-semibold text-secondary">#@item.ID</td>
+                                <td><i class="bi bi-person-fill text-muted me-1"></i> @item.YolcuAdSoyad</td>
+                                <td>@item.YolcuTC</td>
+                                <td>
+                                    <span class="badge bg-secondary me-1">@item.OtobusPlaka</span> 
+                                    <small class="text-muted">@item.OtobusModel</small>
+                                </td>
+                                <td><i class="bi bi-person-badge text-muted me-1"></i> @item.SoforAdSoyad</td>
+                                <td><span class="badge bg-primary">@item.KoltukNo</span></td>
+                                <td class="fw-semibold text-success">@item.Fiyat.ToString("C2")</td>
+                                <td>@item.Tarih.ToString("dd/MM/yyyy HH:mm")</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

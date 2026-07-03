@@ -1,0 +1,78 @@
+@page
+@model OtobusRezervasyon.Pages.BiletlerimModel
+@{
+    ViewData["Title"] = "Biletlerim";
+    Layout = "_PublicLayout";
+}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2><i class="bi bi-ticket-detailed text-primary"></i> Biletlerim</h2>
+        <p class="text-muted">Satın aldığınız geçmiş ve gelecek seyahat biletleri listesi.</p>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i> @Model.ErrorMessage
+    </div>
+}
+
+<div class="row">
+    @if (Model.Biletler.Count == 0)
+    {
+        <div class="col-12 text-center py-5 bg-white rounded shadow-sm">
+            <i class="bi bi-ticket-perforated text-muted" style="font-size: 3.5rem;"></i>
+            <h5 class="mt-3 text-secondary">Henüz bir biletiniz bulunmuyor</h5>
+            <p class="text-muted mb-0">Hemen yeni bir seyahat sorgulayıp bilet satın alabilirsiniz.</p>
+            <a href="/BiletAl" class="btn btn-gradient-primary mt-3"><i class="bi bi-search"></i> Bilet Ara</a>
+        </div>
+    }
+    else
+    {
+        foreach (var item in Model.Biletler)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-light d-flex justify-content-between align-items-center py-3">
+                        <span class="fw-bold text-primary"><i class="bi bi-hash"></i> PNR: #@item.ID</span>
+                        <span class="badge bg-success">Aktif Bilet</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <small class="text-secondary fw-semibold">GÜZERGAH</small>
+                                <h6 class="fw-bold text-dark mt-1">Seyahat Hattı</h6>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-secondary fw-semibold">TARİH / SAAT</small>
+                                <h6 class="fw-bold text-dark mt-1">@item.Tarih.ToString("dd.MM.yyyy HH:mm")</h6>
+                            </div>
+
+                            <div class="col-6">
+                                <small class="text-secondary fw-semibold">PLAKA / OTOBÜS</small>
+                                <h6 class="text-dark mt-1">@item.OtobusPlaka <span class="text-muted text-xs">(@item.OtobusModel)</span></h6>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-secondary fw-semibold">KOLTUK NO</small>
+                                <div><span class="badge bg-primary">Koltuk: @item.KoltukNo</span></div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <small class="text-secondary fw-semibold">KAPTAN ŞOFÖR</small>
+                                <h6 class="text-dark mt-1"><i class="bi bi-person-badge-fill text-muted"></i> @item.SoforAdSoyad</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center py-3">
+                        <span class="fs-5 fw-bold text-success">@item.Fiyat.ToString("C2")</span>
+                        <a asp-page-handler="DownloadTicketPdf" asp-route-rezId="@item.ID" class="btn btn-danger btn-sm">
+                            <i class="bi bi-file-earmark-pdf"></i> PDF İndir
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

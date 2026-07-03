@@ -1,0 +1,114 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="container-fluid">
+    <!-- Başlık -->
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <h1 class="display-4"><i class="bi bi-speedometer2"></i> Dashboard</h1>
+            <p class="text-muted">Hoşgeldiniz, Otobüs Yönetim Sistemine</p>
+        </div>
+    </div>
+
+    <!-- İstatistik Kartları -->
+    <div class="row mb-5">
+        <!-- Şoförler Kartı -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-2">Toplam Şoför</h6>
+                            <h2 class="mb-0">@Model.SoforSayisi</h2>
+                        </div>
+                        <div style="font-size: 2.5rem; color: #667eea;">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-light border-0">
+                    <a href="/Soforler/Index" class="text-decoration-none text-primary">
+                        Tümünü Gör <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Otobüsler Kartı -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-2">Toplam Otobüs</h6>
+                            <h2 class="mb-0">@Model.OtobusSayisi</h2>
+                        </div>
+                        <div style="font-size: 2.5rem; color: #667eea;">
+                            <i class="bi bi-bus-front"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-light border-0">
+                    <a href="/Otobusler/Index" class="text-decoration-none text-primary">
+                        Tümünü Gör <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yolcular Kartı -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="text-muted mb-2">Toplam Yolcu</h6>
+                            <h2 class="mb-0">@Model.YolcuSayisi</h2>
+                        </div>
+                        <div style="font-size: 2.5rem; color: #667eea;">
+                            <i class="bi bi-people"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-light border-0">
+                    <a href="/Yolcular/Index" class="text-decoration-none text-primary">
+                        Tümünü Gör <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hızlı Erişim -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="bi bi-lightning"></i> Hızlı Erişim</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <a href="/Soforler/Create" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-plus-circle"></i> Yeni Şoför Ekle
+                            </a>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a href="/Otobusler/Create" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-plus-circle"></i> Yeni Otobüs Ekle
+                            </a>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a href="/Yolcular/Create" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-plus-circle"></i> Yeni Yolcu Ekle
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

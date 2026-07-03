@@ -1,0 +1,65 @@
+@page
+@model OtobusRezervasyon.Pages.UyeKayitModel
+@{
+    ViewData["Title"] = "Üye Ol";
+    Layout = "_PublicLayout";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-lg">
+            <div class="card-header card-header-gradient py-4 text-center">
+                <h4 class="mb-0"><i class="bi bi-person-plus-fill me-1"></i> Yeni Üye Kaydı</h4>
+                <p class="mb-0 text-white-50 mt-1">Hemen üye olun, seyahat rezervasyonlarınızı yönetmeye başlayın.</p>
+            </div>
+            <div class="card-body p-4">
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> @Model.ErrorMessage
+                    </div>
+                }
+
+                <form method="post" class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label text-secondary fw-semibold">Adınız</label>
+                        <input type="text" asp-for="Yolcu.Ad" class="form-control" placeholder="Ahmet" required autofocus />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label text-secondary fw-semibold">Soyadınız</label>
+                        <input type="text" asp-for="Yolcu.Soyad" class="form-control" placeholder="Yılmaz" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label text-secondary fw-semibold">T.C. Kimlik No</label>
+                        <input type="text" asp-for="Yolcu.TC" class="form-control" placeholder="11 haneli TC no" maxlength="11" minlength="11" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label text-secondary fw-semibold">Telefon Numarası</label>
+                        <input type="tel" asp-for="Yolcu.Telefon" class="form-control" placeholder="0555 555 5555" required />
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label text-secondary fw-semibold">E-posta Adresi</label>
+                        <input type="email" asp-for="Yolcu.Email" class="form-control" placeholder="ornek@mail.com" required />
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label text-secondary fw-semibold">Şifre Belirleyin</label>
+                        <input type="password" asp-for="Yolcu.Sifre" class="form-control" placeholder="Şifreniz" required />
+                    </div>
+
+                    <div class="col-md-12 mt-4">
+                        <button type="submit" class="btn btn-gradient-primary w-100 py-2">Kaydol ve Giriş Yap <i class="bi bi-person-check ms-1"></i></button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-4">
+                    <p class="text-muted mb-0">Zaten üye misiniz? <a href="/UyeGiris" class="text-primary fw-semibold text-decoration-none">Buradan Giriş Yapın</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,97 @@
+﻿@page
+@model OtobusRezervasyon.Pages.Soforler.IndexModel
+@{
+}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2><i class="bi bi-person-badge"></i> Şoförler</h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="Create" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Yeni Şoför Ekle
+            </a>
+        </div>
+    </div>
+
+    <!-- Arama Formu -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="bi bi-search"></i> Arama
+        </div>
+        <div class="card-body">
+            <form method="get">
+                <div class="row">
+                    <div class="col-md-4">
+                        <label class="form-label">Arama Alanı</label>
+                        <select name="araAlani" class="form-select">
+                            <option value="Ad" selected>Ad</option>
+                            <option value="Soyad">Soyad</option>
+                            <option value="Email">Email</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Arama Metni</label>
+                        <input type="text" name="araMetni" class="form-control" placeholder="Ara..." value="@Model.AraMetni" />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">&nbsp;</label>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-search"></i> Ara
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tablo -->
+    <div class="card">
+        <div class="card-header">
+            <i class="bi bi-table"></i> Şoför Listesi
+        </div>
+        <div class="card-body">
+            @if (Model.Soforler.Count > 0)
+            {
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ad</th>
+                            <th>Soyad</th>
+                            <th>Telefon</th>
+                            <th>Email</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var sofor in Model.Soforler)
+                        {
+                            <tr>
+                                <td>@sofor.ID</td>
+                                <td>@sofor.Ad</td>
+                                <td>@sofor.Soyad</td>
+                                <td>@sofor.Telefon</td>
+                                <td>@sofor.Email</td>
+                                <td>
+                                    <a href="Edit?id=@sofor.ID" class="btn btn-warning btn-sm">
+                                        <i class="bi bi-pencil"></i> Düzenle
+                                    </a>
+                                    <a href="Delete?id=@sofor.ID" class="btn btn-danger btn-sm">
+                                        <i class="bi bi-trash"></i> Sil
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> Kayıt bulunamadı.
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,57 @@
+﻿@page
+@model OtobusRezervasyon.Pages.Soforler.EditModel
+@{
+}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2><i class="bi bi-pencil-square"></i> Şoför Düzenle</h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Geri Dön
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-pencil"></i> Şoför Bilgileri
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <input type="hidden" asp-for="sofor.ID" />
+
+                        <div class="mb-3">
+                            <label class="form-label">Ad</label>
+                            <input type="text" asp-for="sofor.Ad" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Soyad</label>
+                            <input type="text" asp-for="sofor.Soyad" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Telefon</label>
+                            <input type="text" asp-for="sofor.Telefon" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" asp-for="sofor.Email" class="form-control" />
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> Güncelle
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

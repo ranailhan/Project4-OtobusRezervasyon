@@ -1,0 +1,48 @@
+﻿@page
+@model OtobusRezervasyon.Pages.Otobusler.DeleteModel
+@{
+}
+<div class="container-fluid">
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2><i class="bi bi-trash"></i> Otobüs Sil</h2>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Geri Dön
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <i class="bi bi-exclamation-triangle"></i> Silme Onayı
+            </div>
+            <div class="card-body">
+                <p class="text-danger fw-bold">Bu otobüsü silmek istediğinize emin misiniz?</p>
+
+                <div class="alert alert-info">
+                    <strong>Otobüs Bilgileri:</strong><br />
+                    Plaka: <strong>@Model.Otobus.Plaka</strong><br />
+                    Kapasite: <strong>@Model.Otobus.Kapasite</strong><br />
+                    Model: <strong>@Model.Otobus.Model</strong>
+                </div>
+
+                <form method="post">
+                    <input type="hidden" name="id" value="@Model.Otobus.ID" />
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Evet, Sil
+                        </button>
+                        <a href="Index" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> İptal Et
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

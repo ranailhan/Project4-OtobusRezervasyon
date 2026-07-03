@@ -1,0 +1,62 @@
+﻿@page
+@model OtobusRezervasyon.Pages.Yolcular.EditModel
+@{
+}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2><i class="bi bi-pencil-square"></i> Yolcu Düzenle</h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Geri Dön
+            </a>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.errorMessage))
+    {
+        <div class="alert alert-danger">@Model.errorMessage</div>
+    }
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-pencil"></i> Yolcu Bilgileri
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <input type="hidden" name="ID" value="@Model.yolcuBilgi.ID" />
+
+                        <div class="mb-3">
+                            <label class="form-label">Ad</label>
+                            <input type="text" name="Ad" class="form-control" value="@Model.yolcuBilgi.Ad" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Soyad</label>
+                            <input type="text" name="Soyad" class="form-control" value="@Model.yolcuBilgi.Soyad" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">TC Kimlik</label>
+                            <input type="text" name="TC" class="form-control" value="@Model.yolcuBilgi.TC" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Telefon</label>
+                            <input type="text" name="Telefon" class="form-control" value="@Model.yolcuBilgi.Telefon" required />
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> Güncelle
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

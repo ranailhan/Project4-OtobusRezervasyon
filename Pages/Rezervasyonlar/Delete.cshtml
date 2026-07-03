@@ -1,0 +1,63 @@
+@page
+@model OtobusRezervasyon.Pages.Rezervasyonlar.DeleteModel
+@{
+    ViewData["Title"] = "Rezervasyon Iptal Et";
+}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2><i class="bi bi-trash text-danger"></i> Rezervasyon Iptal Et</h2>
+        <p class="text-muted">Bu rezervasyonu iptal etmek istediginizden emin misiniz?</p>
+    </div>
+</div>
+
+<div class="card border-0 shadow">
+    <div class="card-header bg-danger py-3">
+        <h5 class="mb-0 text-white"><i class="bi bi-exclamation-triangle-fill"></i> Rezervasyon Iptal Onayi</h5>
+    </div>
+    <div class="card-body">
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> @Model.ErrorMessage
+            </div>
+        }
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-6 border-bottom pb-2">
+                <span class="text-secondary fw-semibold">Rezervasyon ID:</span>
+                <span class="ms-2 fw-bold text-dark">#@Model.Rezervasyon.ID</span>
+            </div>
+            <div class="col-md-6 border-bottom pb-2">
+                <span class="text-secondary fw-semibold">Yolcu Adi Soyadi:</span>
+                <span class="ms-2 text-dark">@Model.Rezervasyon.YolcuAdSoyad</span>
+            </div>
+            <div class="col-md-6 border-bottom pb-2">
+                <span class="text-secondary fw-semibold">Otobüs Plakasi:</span>
+                <span class="ms-2 badge bg-secondary">@Model.Rezervasyon.OtobusPlaka</span>
+            </div>
+            <div class="col-md-6 border-bottom pb-2">
+                <span class="text-secondary fw-semibold">Soför Adi Soyadi:</span>
+                <span class="ms-2 text-dark">@Model.Rezervasyon.SoforAdSoyad</span>
+            </div>
+            <div class="col-md-6 border-bottom pb-2">
+                <span class="text-secondary fw-semibold">Koltuk Numarasi:</span>
+                <span class="ms-2 badge bg-primary">@Model.Rezervasyon.KoltukNo</span>
+            </div>
+            <div class="col-md-6 border-bottom pb-2">
+                <span class="text-secondary fw-semibold">Bilet Fiyati:</span>
+                <span class="ms-2 text-success fw-bold">@Model.Rezervasyon.Fiyat.ToString("C2")</span>
+            </div>
+            <div class="col-md-12 border-bottom pb-2">
+                <span class="text-secondary fw-semibold">Seyahat Tarihi:</span>
+                <span class="ms-2 text-dark">@Model.Rezervasyon.Tarih.ToString("dd/MM/yyyy HH:mm")</span>
+            </div>
+        </div>
+
+        <form method="post">
+            <input type="hidden" asp-for="Rezervasyon.ID" />
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Evet, Rezervasyonu Iptal Et</button>
+            <a href="/Rezervasyonlar/Index" class="btn btn-outline-secondary ms-2"><i class="bi bi-x-circle"></i> Vazgec</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+﻿@page
+@model OtobusRezervasyon.Pages.Otobusler.CreateModel
+@{
+}
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2><i class="bi bi-bus-front"></i> Yeni Otobüs Ekle</h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="/Otobusler/Index/" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Geri Dön
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-plus-circle"></i> Otobüs Bilgileri
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Plaka</label>
+                            <input type="text" asp-for="Otobus.Plaka" class="form-control" placeholder="34ABC1234" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Kapasite</label>
+                            <input type="number" asp-for="Otobus.Kapasite" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Model</label>
+                            <input type="text" asp-for="Otobus.Model" class="form-control" placeholder="Mercedes Sprinter" required />
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Kaydet
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
